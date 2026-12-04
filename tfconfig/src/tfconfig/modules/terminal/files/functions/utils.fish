@@ -13,6 +13,21 @@ function take
   ls -t | head -n $n
 end
 
+function get-download --description 'Move the most recently modified file from ~/Downloads to the current dir'
+    set -l latest (command ls -t ~/Downloads/ | head -n 1)
+    if test -z "$latest"
+        echo "No files in ~/Downloads" >&2
+        return 1
+    end
+    mv -v -- ~/Downloads/$latest .
+end
+
+function dir --description 'Create and cd into ~/dev/debug/YYYY/MM-DD'
+    set -l dir ~/dev/debug/(date +%Y)/
+    mkdir -p $dir
+    nvim $dir/(date +%m-%d).md
+end
+
 function get_git_branch
     git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/\1/'
 end
